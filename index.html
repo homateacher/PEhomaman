@@ -1,15 +1,16 @@
-<!DOCTYPE html><html lang="ko">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>호마맨 운동 지식</title>
+  <title>호마맨 운동 지식 — 단답 카드</title>
   <style>
     :root{
       --sky1:#e7f1ff; --sky2:#cfe5ff; --sky3:#b7d9ff;
       --ink:#15212e; --mute:#6b7b8c; --line:#d5e6ff;
       --cardA:#ffffff; --cardB:#f3f8ff;
       --chip:#eaf0ff; --chip-on:#2f6bff; --chip-on-t:#fff;
-      --divider:#dfeaff; --accent:#2f6bff;
+      --accent:#2f6bff;
     }
     *{box-sizing:border-box}
     body{
@@ -20,107 +21,114 @@
         linear-gradient(180deg, var(--sky1), var(--sky2) 50%, var(--sky3));
       display:flex; flex-direction:column; align-items:center; gap:12px;
     }
-    h1{margin:6px 0 4px; font-size:28px; font-weight:800; text-align:center;}.toolbar{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center; }
-.toolbar button,.toolbar label{
-  border:1px solid var(--line); background:linear-gradient(180deg,#fff,#f3f8ff);
-  border-radius:12px; padding:8px 12px; font-size:14px; color:var(--ink);
-  box-shadow:0 2px 0 #e4edff inset, 0 1px 2px rgba(0,0,0,.06);
-  cursor:pointer;
-}
+    h1{margin:6px 0 4px; font-size:28px; font-weight:800; text-align:center;}
 
-/* 카테고리 바 */
-.cats{ display:flex; gap:8px; overflow:auto; padding:6px 2px 2px; max-width:92vw; -webkit-overflow-scrolling:touch; }
-.chip{
-  border:1px solid var(--line);
-  background:var(--chip); color:#2b4aa0;
-  padding:8px 12px; border-radius:999px; font-size:13px; font-weight:700; white-space:nowrap;
-  cursor:pointer; user-select:none;
-}
-.chip.on{
-  background:var(--chip-on); color:var(--chip-on-t); border-color:#2053d9;
-  box-shadow:0 1px 0 #e4edff inset, 0 4px 10px rgba(47,107,255,.25);
-}
+    /* 툴바 */
+    .toolbar{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center; }
+    .toolbar button{
+      border:1px solid var(--line); background:linear-gradient(180deg,#fff,#f3f8ff);
+      border-radius:12px; padding:8px 12px; font-size:14px; color:var(--ink);
+      box-shadow:0 2px 0 #e4edff inset, 0 1px 2px rgba(0,0,0,.06);
+      cursor:pointer;
+    }
 
-/* 카드: 단면 구성 */
-.scene{ width:92vw; max-width:740px; }
-.card{
-  position:relative; width:100%; min-height:340px;
-  border-radius:18px; padding:26px; text-align:left;
-  background: linear-gradient(180deg,var(--cardA),var(--cardB));
-  box-shadow: inset 0 0 0 1px #e7f0ff, 0 14px 28px rgba(0,0,0,.08), 0 6px 14px rgba(0,0,0,.05);
-}
-.term{ font-size:22px; font-weight:900; letter-spacing:.2px; margin:0 0 6px; }
-.meaning{ font-size:16px; font-weight:700; color:#2b4aa0; margin:0 0 12px; }
-.desc{ font-size:17px; line-height:1.6; white-space:pre-wrap; }
+    /* 카테고리 바 (축소) */
+    .cats{ display:flex; gap:8px; overflow:auto; padding:6px 2px 2px; max-width:92vw; -webkit-overflow-scrolling:touch; }
+    .chip{
+      border:1px solid var(--line);
+      background:var(--chip); color:#2b4aa0;
+      padding:8px 12px; border-radius:999px; font-size:13px; font-weight:700; white-space:nowrap;
+      cursor:pointer; user-select:none;
+    }
+    .chip.on{
+      background:var(--chip-on); color:var(--chip-on-t); border-color:#2053d9;
+      box-shadow:0 1px 0 #e4edff inset, 0 4px 10px rgba(47,107,255,.25);
+    }
 
-.cat-badge{
-  position:absolute; top:14px; right:14px;
-  background:var(--chip); color:#2b4aa0; border:1px solid var(--line);
-  padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700;
-  box-shadow:0 1px 0 #e4edff inset;
-}
+    /* 카드: 단답형 (질문/답만) */
+    .scene{ width:92vw; max-width:740px; }
+    .card{
+      position:relative; width:100%; min-height:220px;
+      border-radius:18px; padding:26px;
+      background: linear-gradient(180deg,var(--cardA),var(--cardB));
+      box-shadow: inset 0 0 0 1px #e7f0ff, 0 14px 28px rgba(0,0,0,.08), 0 6px 14px rgba(0,0,0,.05);
+    }
+    .cat-badge{
+      position:absolute; top:14px; right:14px;
+      background:var(--chip); color:#2b4aa0; border:1px solid var(--line);
+      padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700;
+      box-shadow:0 1px 0 #e4edff inset;
+    }
+    .term{ font-size:22px; font-weight:900; letter-spacing:.2px; margin:0 0 8px; }
+    .meaning{ font-size:20px; font-weight:800; color:#11307c; margin:0; }
 
-.navs{ display:flex; gap:10px; margin-top:10px; }
-.navs button{
-  border:1px solid var(--line); border-radius:12px; padding:8px 14px; font-size:14px;
-  background:linear-gradient(180deg,#fff,#f3f8ff); color:var(--ink);
-  box-shadow:0 2px 0 #e4edff inset, 0 1px 2px rgba(0,0,0,.06);
-  cursor:pointer;
-}
-.meta{ font-size:13px; color:var(--mute); margin-top:4px; }
+    .navs{ display:flex; gap:10px; margin-top:10px; }
+    .navs button{
+      border:1px solid var(--line); border-radius:12px; padding:8px 14px; font-size:14px;
+      background:linear-gradient(180deg,#fff,#f3f8ff); color:var(--ink);
+      box-shadow:0 2px 0 #e4edff inset, 0 1px 2px rgba(0,0,0,.06);
+      cursor:pointer;
+    }
+    .meta{ font-size:13px; color:var(--mute); margin-top:4px; }
 
-@media (max-width:420px){
-  .term{ font-size:20px; }
-  .desc{ font-size:16px; }
-}
-
+    @media (max-width:420px){
+      .term{ font-size:20px; }
+      .meaning{ font-size:18px; }
+    }
   </style>
 </head>
 <body>
-  <h1>🏋️‍♂️ 호마맨 운동 지식</h1>  <div class="toolbar">
+  <h1>🏋️‍♂️ 호마맨 운동 지식 — 단답 카드</h1>
+
+  <div class="toolbar">
     <button id="shuffle">🔀 셔플</button>
-    <label><input type="checkbox" id="autoNextToggle"> 자동다음(3초)</label>
-  </div>  <!-- 카테고리 필터 (축소) -->  <div class="cats" id="cats"></div>  <div class="scene">
+  </div>
+
+  <!-- 카테고리 필터 -->
+  <div class="cats" id="cats"></div>
+
+  <div class="scene">
     <article class="card">
       <div class="cat-badge" id="badge">카테고리</div>
-      <h2 class="term" id="term">오늘의 운동 지식</h2>
-      <div class="meaning" id="meaning">카테고리를 고르거나 셔플해 보세요</div>
-      <div class="desc" id="desc">스포츠 상식·지식 / 웨이트 지식 / 근육 지식</div>
+      <h2 class="term" id="term">A는?</h2>
+      <p class="meaning" id="meaning">B다.</p>
     </article>
-  </div>  <div class="navs">
+  </div>
+
+  <div class="navs">
     <button id="prev">◀ 이전</button>
     <button id="next">다음 ▶</button>
   </div>
-  <div class="meta" id="meta"></div>  <script>
-    const DESIRED_CATS = ["전체","스포츠 상식·지식","웨이트 지식","근육 지식"]; // 축소된 카테고리
+  <div class="meta" id="meta"></div>
+
+  <script>
+    const DESIRED_CATS = ["전체","스포츠 상식·지식","웨이트 지식","근육 지식"]; // 축소 카테고리
 
     async function loadData(){
-      // 200개 JSON로 고정 로딩
       const res = await fetch('sports_knowledge_200.json', { cache: 'no-store' });
       if(!res.ok){
-        alert('데이터를 불러오지 못했습니다. sports_knowledge_200.json 파일을 프로젝트 루트에 넣어주세요.');
+        alert('데이터를 불러오지 못했습니다. 프로젝트 루트에 sports_knowledge_200.json을 넣어주세요.');
         return;
       }
-      const DATA = await res.json();
+      const RAW = await res.json();
+
+      // 기존 스키마 {origin, term, meaning, ko} → 단답형으로 축약
+      const DATA = RAW.map(x=>({ origin:x.origin, q:x.term, a:x.meaning }));
 
       // Elements
       const termEl = document.getElementById('term');
       const meaningEl = document.getElementById('meaning');
-      const descEl = document.getElementById('desc');
       const badgeEl = document.getElementById('badge');
       const metaEl = document.getElementById('meta');
       const catsEl = document.getElementById('cats');
-      const autoNextToggle = document.getElementById('autoNextToggle');
 
       // State
       let idx = 0;
       let activeCat = "전체";
       let VIEW = DATA.slice();
-      let timer = null;
 
-      // Build category chips
+      // 카테고리 칩
       const uniqueOrigins = Array.from(new Set(DATA.map(d=>d.origin)));
-      // 원하는 순서로 정렬 + 존재하는 것만 표시
       const cats = DESIRED_CATS.filter(c => c === '전체' || uniqueOrigins.includes(c));
       cats.forEach(cat=>{
         const b = document.createElement('div');
@@ -131,65 +139,64 @@
           b.classList.add('on');
           activeCat = cat;
           VIEW = (cat === '전체') ? DATA.slice() : DATA.filter(x => x.origin === cat);
-          idx = 0; updateCard();
+          idx = 0; render();
         };
         catsEl.appendChild(b);
       });
 
-      // Render
+      // 렌더 (질문/답만)
       function render(){
         const cur = VIEW[idx];
         if(!cur){
           badgeEl.textContent = activeCat;
-          termEl.textContent = '해당 카테고리에 항목이 없습니다.';
+          termEl.textContent = '항목이 없습니다';
           meaningEl.textContent = '';
-          descEl.textContent = '';
           metaEl.textContent = `0/0 — ${activeCat}`;
           return;
         }
         badgeEl.textContent = cur.origin;
-        termEl.textContent = cur.term;
-        meaningEl.textContent = cur.meaning;
-        descEl.textContent = cur.ko;
+        termEl.textContent = toQ(cur.q);
+        meaningEl.textContent = toA(cur.a);
         metaEl.textContent = `${idx+1}/${VIEW.length} — ${activeCat}`;
       }
 
-      function updateCard(){ render(); }
+      // 간결화: "A는?" / "B다."
+      function toQ(q){
+        const base = (q||'').replace(/[\\s\\n]+/g,' ').trim();
+        if(!base) return '질문?';
+        // 이미 ?/은?로 끝나면 그대로, 아니면 '은?' 붙이기 (조사는 단순화)
+        return /[?]$/.test(base) ? base : base + '은?';
+      }
+      function toA(a){
+        const base = (a||'').replace(/[\\s\\n]+/g,' ').trim();
+        if(!base) return '—';
+        return /[.!?다]$/.test(base) ? base : base + '다.';
+      }
 
-      // Controls
-      document.getElementById('shuffle').onclick = ()=>{ shuffle(VIEW); idx = 0; updateCard(); };
-      document.getElementById('next').onclick = ()=>{ if(VIEW.length){ idx = (idx+1)%VIEW.length; updateCard(); } };
-      document.getElementById('prev').onclick = ()=>{ if(VIEW.length){ idx = (idx-1+VIEW.length)%VIEW.length; updateCard(); } };
+      // 컨트롤
+      document.getElementById('shuffle').onclick = ()=>{ shuffle(VIEW); idx=0; render(); };
+      document.getElementById('next').onclick = ()=>{ if(VIEW.length){ idx=(idx+1)%VIEW.length; render(); } };
+      document.getElementById('prev').onclick = ()=>{ if(VIEW.length){ idx=(idx-1+VIEW.length)%VIEW.length; render(); } };
 
-      // Keyboard
-      window.addEventListener('keydown', (e)=>{
+      // 키보드
+      window.addEventListener('keydown',(e)=>{
         if(e.key==='ArrowRight') document.getElementById('next').click();
-        if(e.key==='ArrowLeft') document.getElementById('prev').click();
-        if(e.key===' ') { e.preventDefault(); document.getElementById('shuffle').click(); }
+        if(e.key==='ArrowLeft')  document.getElementById('prev').click();
+        if(e.key===' '){ e.preventDefault(); document.getElementById('shuffle').click(); }
       });
 
-      // Auto next
-      autoNextToggle.addEventListener('change', ()=>{
-        if(autoNextToggle.checked){
-          timer = setInterval(()=>{ if(VIEW.length){ idx = (idx+1)%VIEW.length; updateCard(); } }, 3000);
-        } else {
-          clearInterval(timer); timer = null;
-        }
-      });
-
-      // utils
       function shuffle(arr){
         for(let i=arr.length-1;i>0;i--){
           const j = Math.floor(Math.random()*(i+1));
-          [arr[i],arr[j]] = [arr[j],arr[i]];
+          [arr[i],arr[j]]=[arr[j],arr[i]];
         }
         return arr;
       }
 
       // 초기 렌더
-      updateCard();
+      render();
     }
-
     loadData();
-  </script></body>
+  </script>
+</body>
 </html>
